@@ -30,14 +30,17 @@ class MailHeaderParser(NativeMailDocumentParser):
         return 20  # Native mail parser has score 10 in Paperless-ngx 3.
 
     def generate_pdf(self, mail_message, pdf_layout=None):
-        # Pass the message to just the HTML generator; delegate everything else.
+        # The native parser chooses the layout. Its HTML hook does not receive
+        # the message, so keep it on this instance only for the delegated call.
         self._header_mail_message = mail_message
         try:
             return super().generate_pdf(mail_message, pdf_layout)
         finally:
+            # Never carry a previous message into a later conversion, even on failure.
             self._header_mail_message = None
 
     def generate_pdf_from_html(self, orig_html, attachments, **kwargs):
+        # Direct calls without a parent mail conversion keep the native HTML unchanged.
         message = getattr(self, "_header_mail_message", None)
         if message is not None:
             # Use Paperless's effective configuration, including its UTC default.
@@ -48,5 +51,6 @@ class MailHeaderParser(NativeMailDocumentParser):
             orig_html = add_header_to_html(orig_html, header)
         # Native implementation still handles scripts, inline CID assets,
         # Gotenberg, page layout and PDF/A exactly as before.
-        # Pass through native options, e.g. convert_to_pdfa=False on Paperless 3.5.0.
+        # Forward all native options unchanged. Paperless 3.5.0 added
+        # convert_to_pdfa; dropping it would break the native converter contract.
         return super().generate_pdf_from_html(orig_html, attachments, **kwargs)
