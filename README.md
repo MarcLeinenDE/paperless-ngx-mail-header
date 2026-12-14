@@ -93,9 +93,9 @@ The extension is distributed as a Python wheel through this repository's [GitHub
 For a uv-based LXC installation using `/opt/paperless/.venv`, an example is:
 
 ```bash
-sha256sum paperless_ngx_mail_header-0.3.1-py3-none-any.whl
+sha256sum paperless_ngx_mail_header-0.3.2-py3-none-any.whl
 # Compare the complete hash with the wheel entry in SHA256SUMS.txt.
-uv pip install --python /opt/paperless/.venv/bin/python --no-deps ./paperless_ngx_mail_header-0.3.1-py3-none-any.whl
+uv pip install --python /opt/paperless/.venv/bin/python --no-deps ./paperless_ngx_mail_header-0.3.2-py3-none-any.whl
 ```
 
 Run this in the Paperless environment after transferring the wheel and checking the interpreter path. Docker deployments should install the wheel in a derived image so it survives container replacement. Back up before updating an existing installation and keep a rollback package available.
@@ -141,6 +141,12 @@ docs/                          Installation, configuration, privacy and test evi
 scripts/                       Package validation and synthetic-example generation
 .github/workflows/             Test, package-build and real-stack integration CI
 ```
+
+### Where to start in the code
+
+- [`pyproject.toml`](pyproject.toml) registers `MailHeaderParser` as a Paperless parser. [`parser.py`](src/paperless_ngx_mail_header/parser.py) selects EML input, delegates layout selection to Paperless and adds the header only when Paperless calls its HTML conversion hook.
+- [`formatting.py`](src/paperless_ngx_mail_header/formatting.py) escapes and formats the four fields and inserts the header without rewriting the original HTML. [`i18n.py`](src/paperless_ngx_mail_header/i18n.py) discovers the bundled gettext catalogs and falls back to English if a catalog is unsupported or unreadable.
+- If an upstream release changes the mail parser, start with the upstream hook signatures and [the parser contract tests](tests/test_parser.py). The native parser still renders the PDF and handles attachments.
 
 ## Privacy and security
 

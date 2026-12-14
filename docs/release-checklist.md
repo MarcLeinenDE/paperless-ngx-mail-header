@@ -6,6 +6,7 @@ Release tags matching `v*` are protected against updates and deletion. Create a 
 
 ## Required checks
 
+- Review comments, docstrings and code examples across the project-owned code in the release candidate, including unchanged files. Remove obsolete or commented-out code, update misleading explanations, fill meaningful gaps and exclude private or sensitive data. If sensitive data is already in Git history, stop the release; removing it from the current revision is not enough. Record the reviewed commit and any remaining release blockers in the release PR or acceptance record. This check is for publication, not routine development pushes.
 - Pass the offline test/build/package matrix on supported Python versions.
 - Run `python scripts/check_translations.py`: every contributed catalog must be complete, non-fuzzy, current and valid.
 - Verify wheel/source contents, bundled translation resources, license files, exact parser entry point and strict metadata checks.
