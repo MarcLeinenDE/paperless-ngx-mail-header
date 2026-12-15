@@ -6,7 +6,7 @@ If this plugin made your email PDFs easier to read, saved you some time, or prev
 
 Or, more accurately: **help keep the caffeine supply going and the remaining developer nerves intact. 😄**
 
-👉 [Buy me a coffee / support my nerves via PayPal](https://www.paypal.me/ccaa/)
+👉 You’ll find **Sponsor this project** on the repository page.
 
 There is absolutely no obligation. Using the plugin, reporting bugs, contributing a translation or code, or simply leaving a ⭐ is already appreciated.
 
