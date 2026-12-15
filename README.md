@@ -180,6 +180,4 @@ Copyright © 2026 Marc Leinen and contributors.
 
 ### ☕ Like this project?
 
-If this work saved you some time or a few developer nerves, you can [buy me a coffee via PayPal](https://www.paypal.me/ccaa/). ☕😄
-
-No obligation — a ⭐, useful issue, or contribution is equally appreciated. See [SUPPORT.md](SUPPORT.md) for details.
+Want to support the project? See [SUPPORT.md](SUPPORT.md).
